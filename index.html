@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>West London · Official Shop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #1a0606, #050000);
+            min-height: 100vh;
+            color: #F5F5F5;
+            padding: 1.2rem;
+            position: relative;
+            isolation: isolate;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background-image: url('https://cdn.discordapp.com/attachments/1470748362574659677/1515119212895404214/image.png?ex=6a2dd839&is=6a2c86b9&hm=c8c42cd9ccccfb57379af27398cbcbe1f2ec2743ac1826b2d1a635ac198c8d50&');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .loading-overlay.active {
+            display: flex;
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(229, 9, 20, 0.25);
+            border-top-color: #E50914;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .loading-text {
+            color: #E50914;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-align: center;
+            max-width: 300px;
+        }
+
+        .main-layout {
+            display: flex;
+            max-width: 1600px;
+            margin: 0 auto;
+            gap: 2rem;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .shop-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .settings-sidebar {
+            width: 420px;
+            flex-shrink: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(14px);
+            border-radius: 2rem;
+            border: 1px solid rgba(229, 9, 20, 0.35);
+            height: fit-content;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 1.2rem;
+            display: none;
+            animation: fadeSlide 0.25s ease;
+            z-index: 5;
+        }
+
+        .settings-sidebar.visible {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            0% { opacity: 0; transform: translateY(12px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            border-bottom: 1px solid #2a2a2a;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        .sidebar-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            color: #9ca3af;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+        .sidebar-tab:hover {
+            color: #E50914;
+        }
+        .sidebar-tab.active {
+            color: #E50914;
+            border-bottom: 2px solid #E50914;
+        }
+        .sidebar-tab i {
+            margin-right: 0.4rem;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 1.2rem 1.5rem;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .sidebar-section {
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+        .sidebar-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .sidebar-section h4 {
+            color: #E50914;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .discord-profile-card {
+            background: #111111;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid #E5091440;
+        }
+
+        .discord-avatar-large {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #E50914;
+        }
+
+        .discord-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #ffffff;
+        }
+
+        .logout-side-btn {
+            background: #1f1f1f;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            color: #fca5a5;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 0.3rem;
+            transition: 0.2s;
+        }
+        .logout-side-btn:hover {
+            background: #E50914;
+            color: white;
+        }
+
+        .roblox-display {
+            background: #111111;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+
+        .roblox-username-text {
+            font-weight: 600;
+            color: #E50914;
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .history-list {
+            max-height: 400px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .history-item {
+            background: #111111;
+            border-radius: 0.9rem;
+            padding: 0.8rem;
+            border-left: 4px solid #E50914;
+            transition: 0.2s;
+        }
+        .history-item:hover {
+            background: #1a1a1a;
+        }
+
+        .history-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.3rem;
+        }
+
+        .history-item-name {
+            font-weight: 700;
+            color: #E50914;
+            font-size: 0.9rem;
+        }
+
+        .history-item-price {
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 0.9rem;
+        }
+
+        .history-item-details {
+            font-size: 0.75rem;
+            color: #b0b0b0;
+            margin-top: 0.3rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .history-item-time {
+            font-size: 0.65rem;
+            color: #6b7280;
+            margin-top: 0.2rem;
+        }
+
+        .history-item-link {
+            font-size: 0.65rem;
+            color: #E50914;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.3rem;
+            cursor: pointer;
+        }
+        .history-item-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4b5563;
+        }
+
+        .premium-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            margin-bottom: 2rem;
+            border: 1px solid #E5091433;
+            position: relative;
+            z-index: 3;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .logo h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ffffff, #E50914);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .discord-login-btn {
+            background: #E50914;
+            border: none;
+            padding: 0.6rem 1.4rem;
+            border-radius: 2.5rem;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s;
+        }
+        .discord-login-btn:hover {
+            background: #b80710;
+            transform: scale(1.02);
+        }
+
+        .user-info-mini {
+            display: none;
+            align-items: center;
+            gap: 0.7rem;
+            background: #111111;
+            border-radius: 2.5rem;
+            padding: 0.4rem 1.2rem 0.4rem 0.4rem;
+            border: 1px solid #E5091433;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .user-info-mini:hover {
+            border-color: #E50914;
+        }
+        .user-info-mini.visible {
+            display: flex;
+        }
+        .avatar-mini {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #E50914;
+        }
+        .user-name-mini {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            max-width: 120px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .product-card {
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(6px);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid #2a2a2a;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            border-color: #E50914;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(229, 9, 20, 0.18);
+        }
+
+        .product-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 1rem;
+            object-fit: contain;
+            margin-bottom: 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem;
+        }
+
+        .product-icon.emoji {
+            font-size: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buy-btn {
+            width: 100%;
+            background: linear-gradient(120deg, #E50914, #8b0000);
+            border: none;
+            padding: 0.7rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            margin-top: auto;
+            transition: 0.2s;
+        }
+        .buy-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0d0d0d;
+            max-width: 480px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 2rem;
+            padding: 2rem;
+            border-top: 4px solid #E50914;
+            animation: modalIn 0.3s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.7rem;
+            margin: 0.8rem 0 1.2rem;
+        }
+
+        .payment-btn {
+            background: #1a1a1a;
+            border: 2px solid transparent;
+            padding: 0.8rem 0.6rem;
+            border-radius: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            text-align: center;
+        }
+        .payment-btn i {
+            font-size: 1.3rem;
+            color: #9ca3af;
+            transition: 0.2s;
+        }
+        .payment-btn .payment-btn-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .payment-btn .payment-btn-sub {
+            font-size: 0.65rem;
+            color: #6b7280;
+        }
+        .payment-btn:hover {
+            border-color: #E5091480;
+        }
+        .payment-btn.selected {
+            background: linear-gradient(135deg, rgba(229,9,20,0.25), rgba(139,0,0,0.25));
+            border-color: #E50914;
+            box-shadow: 0 0 20px rgba(229, 9, 20, 0.35);
+        }
+        .payment-btn.selected i,
+        .payment-btn.selected .payment-btn-sub {
+            color: #ffffff;
+        }
+
+        /* Emoji picker */
+        .emoji-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0.4rem;
+            background: #111111;
+            border: 1px solid #2a2a2a;
+            border-radius: 1rem;
+            padding: 0.7rem;
+            margin-bottom: 1rem;
+        }
+        .emoji-option {
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 0.7rem;
+            font-size: 1.3rem;
+            padding: 0.35rem 0;
+            cursor: pointer;
+            transition: 0.15s;
+            line-height: 1;
+        }
+        .emoji-option:hover {
+            background: #1f1f1f;
+            transform: scale(1.15);
+        }
+        .emoji-option.selected {
+            border-color: #E50914;
+            background: rgba(229, 9, 20, 0.18);
+            box-shadow: 0 0 12px rgba(229, 9, 20, 0.4);
+        }
+        .emoji-picker-preview {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin-bottom: 0.6rem;
+        }
+        .emoji-picker-preview .emoji-preview-glyph {
+            font-size: 1.6rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111111;
+            border: 1px solid #2a2a2a;
+            border-radius: 0.8rem;
+        }
+
+        /* Settings specific styles */
+        .setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .setting-item:last-child {
+            border-bottom: none;
+        }
+        .setting-label {
+            font-weight: 500;
+            color: #f5f5f5;
+        }
+        .setting-description {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            margin-top: 0.2rem;
+        }
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 26px;
+            background: #2a2a2a;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: none;
+        }
+        .toggle-switch.active {
+            background: #E50914;
+        }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .toggle-switch.active::after {
+            left: 25px;
+        }
+        .clear-btn {
+            background: #8b0000;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+        }
+        .clear-btn:hover {
+            background: #E50914;
+        }
+
+        input,
+        button,
+        select {
+            outline: none;
+        }
+        input:focus,
+        select:focus {
+            border-color: #E50914 !important;
+        }
+
+        .cat-btn {
+            transition: 0.2s;
+        }
+        .cat-btn.active {
+            background: #E50914 !important;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+        .stat-pill {
+            flex: 1;
+            min-width: 130px;
+            background: rgba(15, 15, 15, 0.9);
+            border: 1px solid #2a2a2a;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: 0.2s;
+        }
+        .stat-pill:hover {
+            border-color: #E5091480;
+        }
+        .stat-pill i {
+            font-size: 1.3rem;
+            color: #E50914;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(229, 9, 20, 0.12);
+            border-radius: 0.9rem;
+        }
+        .stat-pill-value {
+            font-weight: 800;
+            font-size: 1.15rem;
+            line-height: 1.1;
+        }
+        .stat-pill-label {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Product badges */
+        .product-badge {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.25rem 0.6rem;
+            border-radius: 1rem;
+            color: white;
+        }
+        .product-badge.popular {
+            background: linear-gradient(120deg, #E50914, #ff5b3d);
+            box-shadow: 0 0 12px rgba(229, 9, 20, 0.5);
+        }
+        .product-badge.best-value {
+            background: linear-gradient(120deg, #22c55e, #0f7b3d);
+            box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+        }
+
+        .sort-select {
+            background: #111111;
+            border: 1px solid #2a2a2a;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Order summary in modal */
+        .order-summary {
+            background: #111111;
+            border: 1px solid #2a2a2a;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+        .order-summary-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.9rem;
+            background: rgba(229, 9, 20, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        .order-summary-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 0.9rem;
+        }
+        .order-summary-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .order-summary-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+        .order-summary-cat {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .order-summary-price {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #E50914;
+            white-space: nowrap;
+        }
+
+        .modal-section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #E50914;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .crypto-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .crypto-chip {
+            flex: 1;
+            background: #111111;
+            border: 1px solid #2a2a2a;
+            border-radius: 0.9rem;
+            padding: 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #d1d5db;
+            transition: 0.15s;
+        }
+        .crypto-chip.selected {
+            border-color: #E50914;
+            color: white;
+            background: rgba(229,9,20,0.15);
+        }
+
+        /* Level system */
+        .level-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #111111;
+            border: 1px solid #2a2a2a;
+            border-radius: 1rem;
+            padding: 0.6rem 1rem;
+            margin-bottom: 1rem;
+        }
+        .level-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: #1f1f1f;
+            color: #E50914;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.15s;
+            flex-shrink: 0;
+        }
+        .level-btn:hover {
+            background: #E50914;
+            color: white;
+        }
+        .level-value {
+            flex: 1;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .level-hint {
+            font-size: 0.7rem;
+            color: #6b7280;
+            margin-top: -0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2a2a;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            .settings-sidebar {
+                width: 100%;
+                position: static;
+                max-height: none;
+            }
+            .premium-header {
+                padding: 0.6rem 1rem;
+                border-radius: 2rem;
+            }
+            .logo h1 {
+                font-size: 1.3rem;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 0.8rem;
+            }
+            .emoji-picker-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            .payment-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loadingText">Connecting to Discord...</div>
+    </div>
+
+    <div class="premium-header">
+        <div class="logo"><h1>West London</h1></div>
+        <div class="user-actions" style="display:flex; align-items:center; gap:1rem;">
+            <div class="user-info-mini" id="userInfoMini" onclick="toggleSidebar()">
+                <img class="avatar-mini" id="avatarMini" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="avatar">
+                <span class="user-name-mini" id="userNameMini">User</span>
+            </div>
+            <button id="discordLoginBtn" class="discord-login-btn" onclick="loginWithDiscord()">
+                <i class="fab fa-discord"></i> Login with Discord
+            </button>
+        </div>
+    </div>
+
+    <div class="main-layout">
+        <div class="shop-content">
+            <div class="stats-bar" id="statsBar"></div>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; justify-content: space-between; align-items: center;">
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;" id="categoryButtons">
+                    <button class="cat-btn active" data-cat="all" style="background:#111111; border:none; padding:0.5rem 1.4rem; border-radius:2rem; color:white; cursor:pointer;">All</button>
+                    <button class="cat-btn" data-cat="Custom Guns" style="background:#111111; border:none; padding:0.5rem 1.4rem; border-radius:2rem; color:white; cursor:pointer;">Weapons</button>
+                    <button class="cat-btn" data-cat="Turf" style="background:#111111; border:none; padding:0.5rem 1.4rem; border-radius:2rem; color:white; cursor:pointer;">Turf</button>
+                    <button class="cat-btn" data-cat="Cosmetics" style="background:#111111; border:none; padding:0.5rem 1.4rem; border-radius:2rem; color:white; cursor:pointer;">Cosmetics</button>
+                    <button class="cat-btn" data-cat="Weapon Add-Ons" style="background:#111111; border:none; padding:0.5rem 1.4rem; border-radius:2rem; color:white; cursor:pointer;">Add-Ons</button>
+                    <button class="cat-btn" data-cat="Game Info" style="background:#111111; border:none; padding:0.5rem 1.4rem; border-radius:2rem; color:white; cursor:pointer;">Game Info</button>
+                </div>
+                <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">Sort: Featured</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A-Z</option>
+                    </select>
+                    <input type="text" id="searchInput" placeholder="🔍 Search items" style="background:#111111; border:1px solid #2a2a2a; padding:0.5rem 1.2rem; border-radius:2rem; color:white; width:220px;">
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <div id="settingsSidebar" class="settings-sidebar">
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" data-tab="profile"><i class="fas fa-user"></i> Profile</button>
+                <button class="sidebar-tab" data-tab="history"><i class="fas fa-history"></i> History</button>
+                <button class="sidebar-tab" data-tab="settings"><i class="fas fa-cog"></i> Settings</button>
+            </div>
+
+            <!-- Profile Tab -->
+            <div class="tab-content active" id="tab-profile">
+                <div class="sidebar-section">
+                    <h4><i class="fab fa-discord"></i> Discord</h4>
+                    <div id="discordProfileCard" class="discord-profile-card">
+                        <img id="discordAvatar" class="discord-avatar-large" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="avatar">
+                        <div>
+                            <div class="discord-name" id="discordUsername">Not connected</div>
+                            <div class="discord-id" id="discordUserId" style="font-size:0.7rem; color:#9ca3af;">—</div>
+                            <button id="sidebarLogoutBtn" class="logout-side-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-gamepad"></i> Roblox Username</h4>
+                    <div class="roblox-display">
+                        <span class="roblox-username-text" id="robloxDisplayText">Not set</span>
+                        <button id="editRobloxSideBtn" style="background:#1f1f1f; border:none; padding:0.4rem 1rem; border-radius:2rem; color:white; cursor:pointer; font-size:0.8rem;">Edit</button>
+                    </div>
+                    <div id="robloxEditContainer" style="display:none; margin-top:0.8rem;">
+                        <input type="text" id="robloxEditInput" style="background:#111111; border:1px solid #2a2a2a; padding:0.6rem; border-radius:1rem; color:white; width:100%;" placeholder="Enter your Roblox username">
+                        <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                            <button id="saveRobloxSideBtn" style="background:#E50914; border:none; padding:0.5rem; border-radius:2rem; color:white; cursor:pointer; flex:1; font-weight:600;">Save</button>
+                            <button id="cancelRobloxSideBtn" style="background:#1f1f1f; border:none; padding:0.5rem; border-radius:2rem; color:white; cursor:pointer; flex:1;">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="tab-history">
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-history"></i> Purchase History</h4>
+                    <div id="paymentHistoryList" class="history-list">
+                        <div class="empty-state">
+                            <i class="fas fa-shopping-bag"></i>
+                            No purchases yet
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="tab-settings">
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-sliders-h"></i> Preferences</h4>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">Dark Mode</div>
+                            <div class="setting-description">Toggle dark/light appearance</div>
+                        </div>
+                        <button class="toggle-switch active" id="darkModeToggle" onclick="toggleDarkMode()"></button>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">Notifications</div>
+                            <div class="setting-description">Show toast notifications</div>
+                        </div>
+                        <button class="toggle-switch active" id="notificationsToggle" onclick="toggleNotifications()"></button>
+                    </div>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">Sound Effects</div>
+                            <div class="setting-description">Play sounds on actions</div>
+                        </div>
+                        <button class="toggle-switch" id="soundToggle" onclick="toggleSound()"></button>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-database"></i> Data</h4>
+                    <div class="setting-item">
+                        <div>
+                            <div class="setting-label">Clear Purchase History</div>
+                            <div class="setting-description">Remove all order records</div>
+                        </div>
+                    </div>
+                    <button class="clear-btn" onclick="clearHistory()"><i class="fas fa-trash"></i> Clear History</button>
+                    <div class="setting-item" style="margin-top:0.8rem;">
+                        <div>
+                            <div class="setting-label">Reset All Data</div>
+                            <div class="setting-description">Clear all stored data and log out</div>
+                        </div>
+                    </div>
+                    <button class="clear-btn" onclick="resetAllData()"><i class="fas fa-exclamation-triangle"></i> Reset Everything</button>
+                </div>
+                <div class="sidebar-section">
+                    <h4><i class="fas fa-info-circle"></i> About</h4>
+                    <p style="font-size:0.8rem; color:#9ca3af;">West London Shop v2.0</p>
+                    <p style="font-size:0.7rem; color:#6b7280; margin-top:0.3rem;">Built with Discord OAuth2</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom:1rem;">Complete order</h3>
+
+            <div class="order-summary" id="orderSummary"></div>
+
+            <span class="modal-section-label">Roblox username</span>
+            <input type="text" id="modalRobloxUser" style="width:100%; margin-bottom:1rem; background:#111111; border:1px solid #2a2a2a; padding:0.6rem; border-radius:1rem; color:white;" placeholder="username">
+
+            <div id="dynamicFieldsContainer"></div>
+
+            <div id="emojiFieldContainer">
+                <span class="modal-section-label">Choose an emoji</span>
+                <div class="emoji-picker-preview">
+                    <span class="emoji-preview-glyph" id="emojiPreviewGlyph">?</span>
+                    <span id="emojiPreviewText">No emoji selected yet — tap one below</span>
+                </div>
+                <div class="emoji-picker-grid" id="emojiPickerGrid"></div>
+            </div>
+
+            <span class="modal-section-label">Payment method</span>
+            <div class="payment-grid" id="paymentGrid"></div>
+
+            <div id="cryptoOptions" class="crypto-options" style="display:none;"></div>
+
+            <div style="display:flex; gap:1rem; margin-top:1rem;">
+                <button id="closeModalBtn" style="background:#1a1a1a; border:none; padding:0.6rem; border-radius:2rem; color:white; cursor:pointer; flex:1;">Cancel</button>
+                <button id="confirmPurchaseBtn" style="flex:1; background:#E50914; border:none; border-radius:2rem; font-weight:bold; color:white; cursor:pointer;">Pay & send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============ CONFIGURATION ============
+        const CLIENT_ID = "1510438902534766712";
+        const PAYPAL_USERNAME = "asurunseu";
+
+        const LOGIN_WEBHOOK_URL = "https://discord.com/api/webhooks/1515116980636749845/P095LaKa__k3QWq85aCv2qMwIGjOgVhDD5uYA0aIQWQ1Uzr1TXfKcBg2p_R38xOAFN-u";
+        const PAYMENT_WEBHOOK_URL = "https://discord.com/api/webhooks/1515116980636749845/P095LaKa__k3QWq85aCv2qMwIGjOgVhDD5uYA0aIQWQ1Uzr1TXfKcBg2p_R38xOAFN-u";
+
+        const CUSTOM_ICON_URL = "https://cdn.discordapp.com/attachments/1470748362574659677/1515119212895404214/image.png?ex=6a2dd839&is=6a2c86b9&hm=c8c42cd9ccccfb57379af27398cbcbe1f2ec2743ac1826b2d1a635ac198c8d50&";
+
+        // Payment methods configuration - extend this list to add more options
+        const PAYMENT_METHODS = [
+            { id: "paypal",  label: "PayPal",    sub: "Instant · Friends & Family", icon: "fa-brands fa-paypal" },
+            { id: "robux",   label: "Robux",     sub: "Roblox Gamepass",            icon: "fa-solid fa-gamepad" }
+        ];
+
+        // Curated emoji set for the emoji picker
+        const EMOJI_OPTIONS = [
+            "🔥","💎","⚡","👑","💀","🎯","🚀","🏆",
+            "🎮","💰","🩸","⭐","🌹","🦅","🐺","🍀",
+            "🎲","🛡️","⚔️","💣","🎩","👻","🌪️","🥇"
+        ];
+
+        const defaultProducts = [
+            { id: 1, name: "Custom Emoji", category: "Cosmetics", price: 3.00, icon: CUSTOM_ICON_URL },
+            { id: 2, name: "Custom Level", category: "Cosmetics", price: 3.00, icon: CUSTOM_ICON_URL },
+            { id: 3, name: "Custom Name", category: "Cosmetics", price: 3.00, icon: CUSTOM_ICON_URL },
+            { id: 4, name: "Custom Avatar", category: "Cosmetics", price: 4.00, icon: CUSTOM_ICON_URL },
+            { id: 5, name: "Small Turf", category: "Turf", price: 5.00, icon: CUSTOM_ICON_URL },
+            { id: 6, name: "Medium Turf", category: "Turf", price: 8.00, icon: CUSTOM_ICON_URL },
+            { id: 7, name: "Large Turf", category: "Turf", price: 12.00, icon: CUSTOM_ICON_URL },
+            { id: 8, name: "Custom Gun With Beam", category: "Custom Guns", price: 2.00, icon: CUSTOM_ICON_URL },
+            { id: 9, name: "Custom Gun With Gang Wrap", category: "Custom Guns", price: 4.00, icon: CUSTOM_ICON_URL },
+            { id: 10, name: "Custom Gun With Mag", category: "Custom Guns", price: 3.00, icon: CUSTOM_ICON_URL },
+            { id: 11, name: "Custom Gun With Bandana", category: "Custom Guns", price: 10.00, icon: CUSTOM_ICON_URL },
+            { id: 12, name: "Game Unban", category: "Game Info", price: 10.00, icon: CUSTOM_ICON_URL },
+            { id: 13, name: "Extra Weapons Can be Added", category: "Weapon Add-Ons", price: 6.00, icon: CUSTOM_ICON_URL }
+        ];
+
+        function loadProducts() {
+            const saved = localStorage.getItem("westlondon_products");
+            if (saved) {
+                try { return JSON.parse(saved); } catch (e) {}
+            }
+            return [...defaultProducts];
+        }
+
+        function saveProducts(products) {
+            localStorage.setItem("westlondon_products", JSON.stringify(products));
+        }
+
+        let products = loadProducts();
+        let nextProductId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+
+        let savedRobloxUser = localStorage.getItem("westlondon_roblox") || "";
+        let discordUser = JSON.parse(localStorage.getItem("westlondon_discord_user")) || null;
+        let orders = JSON.parse(localStorage.getItem("westlondon_orders")) || [];
+        let selectedProduct = null;
+        let selectedPayment = "paypal";
+        let selectedCrypto = "btc";
+        let selectedEmoji = null;
+        let selectedLevel = 1;
+        let activeCategory = "all";
+        let activeSort = "default";
+        let sidebarVisible = false;
+        let currentExtraFields = [];
+        let notificationsEnabled = localStorage.getItem("westlondon_notifications") !== "false";
+        let soundEnabled = localStorage.getItem("westlondon_sound") === "true";
+
+        // Level system bounds
+        const LEVEL_MIN = 1;
+        const LEVEL_MAX = 9999;
+
+        // ============ LOADING OVERLAY ============
+        function showLoading(message = "Loading...") {
+            document.getElementById("loadingText").textContent = message;
+            document.getElementById("loadingOverlay").classList.add("active");
+        }
+
+        function hideLoading() {
+            document.getElementById("loadingOverlay").classList.remove("active");
+        }
+
+        // ============ TOAST ============
+        function showToast(msg, type = 'info') {
+            if (!notificationsEnabled && type === 'info') return;
+            const toast = document.createElement("div");
+            const icon = type === 'error' ? 'exclamation-circle' : type === 'success' ? 'check-circle' : 'bell';
+            toast.style.cssText = `
+                position: fixed;
+                bottom: 25px;
+                right: 25px;
+                background: ${type === 'error' ? '#3a0000' : type === 'success' ? '#0f1f0f' : '#111111'};
+                border-left: 5px solid ${type === 'error' ? '#E50914' : type === 'success' ? '#22c55e' : '#E50914'};
+                padding: 0.8rem 1.5rem;
+                border-radius: 12px;
+                z-index: 9999;
+                color: white;
+                font-weight: 500;
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+                max-width: 400px;
+            `;
+            toast.innerHTML = `<i class="fas fa-${icon}"></i> ${msg}`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        const styleSheet = document.createElement("style");
+        styleSheet.textContent = `
+            @keyframes slideIn {
+                from { opacity: 0; transform: translateX(50px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // ============ WEBHOOK FUNCTIONS ============
+        async function sendWebhook(url, payload) {
+            if (!url || url.includes("YOUR_")) {
+                console.log("⚠️ Webhook not configured");
+                return false;
+            }
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    console.error("Webhook failed:", response.status);
+                    return false;
+                }
+                console.log("✅ Webhook sent successfully");
+                return true;
+            } catch (e) {
+                console.error("Webhook error:", e);
+                return false;
+            }
+        }
+
+        async function sendLoginWebhook(user) {
+            return await sendWebhook(LOGIN_WEBHOOK_URL, {
+                embeds: [{
+                    title: "New Discord Login",
+                    color: 0xE50914,
+                    fields: [
+                        { name: "Username", value: `${user.username}`, inline: true },
+                        { name: "User ID", value: user.id, inline: true },
+                        { name: "Global Name", value: user.global_name || "N/A", inline: false },
+                        { name: "Roblox Username", value: savedRobloxUser || "Not set", inline: false }
+                    ],
+                    thumbnail: { url: user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=256` : "https://cdn.discordapp.com/embed/avatars/0.png" },
+                    timestamp: new Date().toISOString(),
+                    footer: { text: "West London Shop · Login System" }
+                }]
+            });
+        }
+
+        async function sendPaymentWebhook(order) {
+            const discordInfo = discordUser ? `${discordUser.username} (${discordUser.id})` : "Not logged in";
+            const embed = {
+                title: "New Purchase",
+                color: 0xE50914,
+                fields: [
+                    { name: "Item", value: order.item, inline: true },
+                    { name: "Price", value: `£${order.price.toFixed(2)}`, inline: true },
+                    { name: "Roblox User", value: order.robloxUser, inline: true },
+                    { name: "Payment Method", value: order.paymentLabel || order.payment.toUpperCase(), inline: true },
+                    { name: "Emoji", value: order.emoji || "Not chosen", inline: true },
+                    { name: "Discord User", value: discordInfo, inline: false },
+                    { name: "Payment Link", value: order.paymentLink || "N/A", inline: false }
+                ],
+                footer: { text: `Order ID: ${order.id}` },
+                timestamp: new Date().toISOString()
+            };
+            if (order.productIcon && order.productIcon.startsWith("http")) {
+                embed.thumbnail = { url: order.productIcon };
+            }
+            if (order.extraData && order.extraFieldDefs) {
+                order.extraFieldDefs.forEach(f => {
+                    const value = order.extraData[f.id];
+                    if (value) {
+                        embed.fields.push({ name: f.label.replace(/^\S+\s/, ''), value: value, inline: true });
+                    }
+                });
+            }
+            return await sendWebhook(PAYMENT_WEBHOOK_URL, { embeds: [embed] });
+        }
+
+        // ============ DISCORD LOGIN ============
+        function generateState() {
+            const state = 'wl_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
+            sessionStorage.setItem("discord_oauth_state", state);
+            return state;
+        }
+
+        function validateState(state) {
+            const saved = sessionStorage.getItem("discord_oauth_state");
+            if (!saved || saved !== state) {
+                console.warn("⚠️ State validation failed");
+                return false;
+            }
+            sessionStorage.removeItem("discord_oauth_state");
+            return true;
+        }
+
+        function loginWithDiscord() {
+            const state = generateState();
+            const cleanUrl = window.location.origin + window.location.pathname;
+            const redirectUri = encodeURIComponent(cleanUrl);
+            const scopes = encodeURIComponent("identify");
+            const authUrl = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${redirectUri}&response_type=token&scope=${scopes}&state=${state}`;
+
+            console.log("🔐 Redirecting to Discord...");
+            console.log("   Redirect URI:", cleanUrl);
+            console.log("   Client ID:", CLIENT_ID);
+            console.log("💡 Make sure this exact URL is in your Discord app OAuth2 Redirects:");
+            console.log("   " + cleanUrl);
+            showLoading("Redirecting to Discord login...");
+            window.location.href = authUrl;
+        }
+
+        async function handleDiscordCallback() {
+            const hash = window.location.hash.substring(1);
+            if (!hash) return false;
+
+            console.log("🔍 Processing OAuth callback...");
+            const params = new URLSearchParams(hash);
+            const accessToken = params.get("access_token");
+            const tokenType = params.get("token_type");
+            const state = params.get("state");
+            const error = params.get("error");
+            const errorDescription = params.get("error_description");
+
+            if (error) {
+                console.error("❌ OAuth error:", error, errorDescription);
+                let msg = errorDescription || error;
+                if (error === "access_denied") msg = "You cancelled the login request.";
+                showToast("❌ Login failed: " + msg, 'error');
+                window.history.replaceState({}, document.title, window.location.pathname);
+                hideLoading();
+                return false;
+            }
+
+            if (state && !validateState(state)) {
+                showToast("❌ Security check failed. Please try again.", 'error');
+                window.history.replaceState({}, document.title, window.location.pathname);
+                hideLoading();
+                return false;
+            }
+
+            if (!accessToken) {
+                console.log("❌ No access token found");
+                window.history.replaceState({}, document.title, window.location.pathname);
+                hideLoading();
+                return false;
+            }
+
+            console.log("✅ Access token received, fetching user profile...");
+            showLoading("Fetching your Discord profile...");
+
+            try {
+                const userResponse = await fetch("https://discord.com/api/users/@me", {
+                    headers: { "Authorization": `${tokenType || 'Bearer'} ${accessToken}` }
+                });
+
+                if (!userResponse.ok) {
+                    const errText = await userResponse.text();
+                    throw new Error(`Discord API error ${userResponse.status}: ${errText}`);
+                }
+
+                const user = await userResponse.json();
+                console.log("👤 User data:", { id: user.id, username: user.username, global_name: user.global_name });
+
+                if (!user.id) throw new Error("Invalid user data received");
+
+                discordUser = {
+                    id: user.id,
+                    username: user.username,
+                    avatar: user.avatar,
+                    global_name: user.global_name,
+                    discriminator: user.discriminator
+                };
+
+                localStorage.setItem("westlondon_discord_user", JSON.stringify(discordUser));
+                await sendLoginWebhook(discordUser);
+
+                window.history.replaceState({}, document.title, window.location.pathname);
+
+                const displayName = user.global_name || user.username;
+                showToast(`✅ Welcome, ${displayName}!`, 'success');
+                hideLoading();
+                updateUI();
+                return true;
+
+            } catch (error) {
+                console.error("❌ Login failed:", error);
+                showToast("❌ Login failed: " + error.message, 'error');
+                window.history.replaceState({}, document.title, window.location.pathname);
+                hideLoading();
+                return false;
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem("westlondon_discord_user");
+            sessionStorage.removeItem("discord_oauth_state");
+            discordUser = null;
+            sidebarVisible = false;
+            document.getElementById("settingsSidebar").classList.remove("visible");
+            updateUI();
+            showToast("👋 Logged out successfully", 'success');
+        }
+
+        function toggleSidebar() {
+            sidebarVisible = !sidebarVisible;
+            const sidebar = document.getElementById("settingsSidebar");
+            if (sidebarVisible) {
+                sidebar.classList.add("visible");
+            } else {
+                sidebar.classList.remove("visible");
+            }
+        }
+
+        // ============ SIDEBAR TABS ============
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.sidebar-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+        }
+
+        // ============ SETTINGS ============
+        function toggleDarkMode() {
+            const btn = document.getElementById('darkModeToggle');
+            btn.classList.toggle('active');
+            const isDark = btn.classList.contains('active');
+            if (isDark) {
+                document.body.style.background = "radial-gradient(circle at 20% 30%, #1a0606, #050000)";
+                document.body.style.color = "#F5F5F5";
+            } else {
+                document.body.style.background = "radial-gradient(circle at 20% 30%, #fdf2f2, #f5e1e1)";
+                document.body.style.color = "#1a0606";
+            }
+            showToast(isDark ? "🌙 Dark mode enabled" : "☀️ Light mode enabled", 'success');
+        }
+
+        function toggleNotifications() {
+            const btn = document.getElementById('notificationsToggle');
+            btn.classList.toggle('active');
+            notificationsEnabled = btn.classList.contains('active');
+            localStorage.setItem("westlondon_notifications", notificationsEnabled);
+            showToast(notificationsEnabled ? "🔔 Notifications enabled" : "🔕 Notifications disabled", 'success');
+        }
+
+        function toggleSound() {
+            const btn = document.getElementById('soundToggle');
+            btn.classList.toggle('active');
+            soundEnabled = btn.classList.contains('active');
+            localStorage.setItem("westlondon_sound", soundEnabled);
+            showToast(soundEnabled ? "🔊 Sound effects enabled" : "🔇 Sound effects disabled", 'success');
+        }
+
+        function clearHistory() {
+            if (confirm("Are you sure you want to clear all purchase history?")) {
+                orders = [];
+                localStorage.removeItem("westlondon_orders");
+                renderPaymentHistory();
+                renderStats();
+                showToast("🗑️ Purchase history cleared", 'success');
+            }
+        }
+
+        function resetAllData() {
+            if (confirm("⚠️ This will delete ALL data including login. Are you sure?")) {
+                localStorage.clear();
+                sessionStorage.clear();
+                orders = [];
+                discordUser = null;
+                savedRobloxUser = "";
+                sidebarVisible = false;
+                notificationsEnabled = true;
+                soundEnabled = false;
+                document.getElementById("settingsSidebar").classList.remove("visible");
+                updateUI();
+                showToast("🔄 All data reset", 'success');
+            }
+        }
+
+        // ============ ROBLOX USERNAME ============
+        function updateRobloxUsername(name) {
+            if (!name || !name.trim()) return;
+            savedRobloxUser = name.trim();
+            localStorage.setItem("westlondon_roblox", savedRobloxUser);
+            updateUI();
+            showToast(`✅ Roblox username saved: ${savedRobloxUser}`, 'success');
+        }
+
+        // ============ STATS BAR ============
+        function renderStats() {
+            const bar = document.getElementById("statsBar");
+            const totalSpent = orders.reduce((sum, o) => sum + o.price, 0);
+            const stats = [
+                { icon: "fa-solid fa-store", value: products.length, label: "Items Available" },
+                { icon: "fa-solid fa-receipt", value: orders.length, label: "Your Orders" },
+                { icon: "fa-solid fa-sterling-sign", value: `£${totalSpent.toFixed(2)}`, label: "Total Spent" },
+                { icon: "fa-solid fa-layer-group", value: new Set(products.map(p => p.category)).size, label: "Categories" }
+            ];
+            bar.innerHTML = stats.map(s => `
+                <div class="stat-pill">
+                    <i class="${s.icon}"></i>
+                    <div>
+                        <div class="stat-pill-value">${s.value}</div>
+                        <div class="stat-pill-label">${s.label}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============ PRODUCTS RENDERING ============
+        function isImageUrl(str) {
+            if (!str) return false;
+            return str.startsWith("http://") || str.startsWith("https://") || str.includes(".png") || str.includes(".jpg") || str.includes(".webp") || str.includes(".gif");
+        }
+
+        function getProductBadge(p) {
+            if (p.price >= 10) return { cls: "popular", label: "Popular" };
+            if (p.price <= 3) return { cls: "best-value", label: "Best Value" };
+            return null;
+        }
+
+        function renderProducts() {
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            let filtered = products.filter(p =>
+                (activeCategory === "all" || p.category === activeCategory) &&
+                p.name.toLowerCase().includes(query)
+            );
+
+            if (activeSort === "price-asc") filtered = [...filtered].sort((a, b) => a.price - b.price);
+            else if (activeSort === "price-desc") filtered = [...filtered].sort((a, b) => b.price - a.price);
+            else if (activeSort === "name-asc") filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+
+            const grid = document.getElementById("productsGrid");
+
+            if (!filtered.length) {
+                grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:3rem; color:#9ca3af; font-size:1.1rem;">🔍 No items found</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const iconHtml = isImageUrl(p.icon)
+                    ? `<img src="${escapeHtml(p.icon)}" class="product-icon" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" loading="lazy">`
+                    : '';
+                const emojiHtml = !isImageUrl(p.icon)
+                    ? `<div class="product-icon emoji">${p.icon || '📦'}</div>`
+                    : `<div class="product-icon emoji" style="display:none;">📦</div>`;
+
+                const badge = getProductBadge(p);
+                const badgeHtml = badge ? `<div class="product-badge ${badge.cls}">${badge.label}</div>` : '';
+
+                return `
+                    <div class="product-card">
+                        ${badgeHtml}
+                        ${iconHtml}
+                        ${emojiHtml}
+                        <div style="font-weight:800; font-size:1.1rem; margin:0.5rem 0;">${escapeHtml(p.name)}</div>
+                        <div style="color:#E50914; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px;">${escapeHtml(p.category)}</div>
+                        <div style="font-size:1.6rem; font-weight:700; margin:0.5rem 0; color:#ffffff;">£${p.price.toFixed(2)}</div>
+                        <button class="buy-btn" data-id="${p.id}">🛒 Buy Now</button>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.buy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.dataset.id);
+                    const prod = products.find(p => p.id === id);
+                    if (prod) openModal(prod);
+                });
+            });
+        }
+
+        // ============ DYNAMIC MODAL FIELDS ============
+        // Each field config supports:
+        //  - id: unique key used for storage/lookup
+        //  - label: shown above the input (also used in history)
+        //  - placeholder: input placeholder text
+        //  - type: "text" (default) or "level" (renders the level stepper instead of a text input)
+        function getExtraFields(product) {
+            const name = product.name;
+            const category = product.category;
+
+            // Custom Level -> dedicated level system (stepper control)
+            if (name === "Custom Level") {
+                return [
+                    { id: "level", label: "🔢 Desired Level", type: "level" }
+                ];
+            }
+
+            // Custom Name -> dedicated "name" field
+            if (name === "Custom Name") {
+                return [
+                    { id: "customName", label: "✏️ New Name", placeholder: "Enter the name you want" }
+                ];
+            }
+
+            // Custom Avatar -> just need the Roblox username (already captured at top of modal),
+            // so no extra fields are required here.
+            if (name === "Custom Avatar") {
+                return [];
+            }
+
+            // Turf category -> gang name, gang color, group link, outfit links
+            if (category === "Turf") {
+                return [
+                    { id: "gangName", label: "🏴 Gang Name", placeholder: "Enter your gang name" },
+                    { id: "gangColor", label: "🎨 Gang Color", placeholder: "e.g. Red, #FF0000" },
+                    { id: "groupLink", label: "🔗 Roblox Group Link", placeholder: "https://www.roblox.com/groups/..." },
+                    { id: "outfitLinks", label: "👕 Outfit Link(s)", placeholder: "Paste outfit link(s), separate with commas" }
+                ];
+            }
+
+            // Custom Guns (Weapons tab) -> gang name, gang color
+            if (category === "Custom Guns") {
+                return [
+                    { id: "gangName", label: "🏴 Gang Name", placeholder: "Enter your gang name" },
+                    { id: "gangColor", label: "🎨 Gang Color", placeholder: "e.g. Red, #FF0000" }
+                ];
+            }
+
+            // Weapon Add-Ons -> gang name, which gun(s)
+            if (category === "Weapon Add-Ons") {
+                return [
+                    { id: "gangName", label: "🏴 Gang Name", placeholder: "Enter your gang name" },
+                    { id: "gun", label: "🔫 Gun(s)", placeholder: "Which gun(s) should this be added to?" }
+                ];
+            }
+
+            // Game Info -> Discord ID
+            if (category === "Game Info") {
+                return [
+                    { id: "discordId", label: "💬 Discord ID", placeholder: "Enter your Discord ID" }
+                ];
+            }
+
+            return [];
+        }
+
+        function renderExtraFields(product) {
+            const container = document.getElementById("dynamicFieldsContainer");
+            currentExtraFields = getExtraFields(product);
+
+            if (!currentExtraFields.length) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = currentExtraFields.map(f => {
+                if (f.type === "level") {
+                    return `
+                        <span class="modal-section-label">${f.label}</span>
+                        <div class="level-control">
+                            <button type="button" class="level-btn" id="levelDecBtn">−</button>
+                            <div class="level-value" id="levelValueDisplay">${selectedLevel}</div>
+                            <button type="button" class="level-btn" id="levelIncBtn">+</button>
+                        </div>
+                        <div class="level-hint">Choose a level between ${LEVEL_MIN} and ${LEVEL_MAX}</div>
+                    `;
+                }
+                return `
+                    <span class="modal-section-label">${f.label}</span>
+                    <input type="text" id="extra_${f.id}" placeholder="${escapeHtml(f.placeholder || '')}" style="width:100%; margin-bottom:1rem; background:#111111; border:1px solid #2a2a2a; padding:0.6rem; border-radius:1rem; color:white;">
+                `;
+            }).join('');
+
+            // Wire up level stepper buttons if present
+            const decBtn = document.getElementById("levelDecBtn");
+            const incBtn = document.getElementById("levelIncBtn");
+            if (decBtn && incBtn) {
+                decBtn.addEventListener('click', function() {
+                    if (selectedLevel > LEVEL_MIN) {
+                        selectedLevel--;
+                        document.getElementById("levelValueDisplay").textContent = selectedLevel;
+                    }
+                });
+                incBtn.addEventListener('click', function() {
+                    if (selectedLevel < LEVEL_MAX) {
+                        selectedLevel++;
+                        document.getElementById("levelValueDisplay").textContent = selectedLevel;
+                    }
+                });
+            }
+        }
+
+        // ============ EMOJI PICKER ============
+        function renderEmojiPicker() {
+            const grid = document.getElementById("emojiPickerGrid");
+            grid.innerHTML = EMOJI_OPTIONS.map(e => `
+                <button type="button" class="emoji-option" data-emoji="${e}" title="Use ${e}">${e}</button>
+            `).join('');
+
+            grid.querySelectorAll('.emoji-option').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    selectedEmoji = this.dataset.emoji;
+                    grid.querySelectorAll('.emoji-option').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    updateEmojiPreview();
+                });
+            });
+
+            updateEmojiPreview();
+        }
+
+        function updateEmojiPreview() {
+            const glyph = document.getElementById("emojiPreviewGlyph");
+            const text = document.getElementById("emojiPreviewText");
+            if (selectedEmoji) {
+                glyph.textContent = selectedEmoji;
+                text.textContent = "Selected emoji";
+            } else {
+                glyph.textContent = "?";
+                text.textContent = "No emoji selected yet — tap one below";
+            }
+        }
+
+        // ============ PAYMENT METHODS ============
+        const CRYPTO_OPTIONS = [
+            { id: "btc", label: "Bitcoin" },
+            { id: "eth", label: "Ethereum" },
+            { id: "ltc", label: "Litecoin" }
+        ];
+
+        function renderPaymentGrid() {
+            const grid = document.getElementById("paymentGrid");
+            grid.innerHTML = PAYMENT_METHODS.map(m => `
+                <button type="button" class="payment-btn ${m.id === selectedPayment ? 'selected' : ''}" data-method="${m.id}">
+                    <i class="${m.icon}"></i>
+                    <span class="payment-btn-label">${m.label}</span>
+                    <span class="payment-btn-sub">${m.sub}</span>
+                </button>
+            `).join('');
+
+            grid.querySelectorAll('.payment-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    grid.querySelectorAll('.payment-btn').forEach(b => b.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedPayment = this.dataset.method;
+                    renderCryptoOptions();
+                });
+            });
+
+            renderCryptoOptions();
+        }
+
+        function renderCryptoOptions() {
+            const container = document.getElementById("cryptoOptions");
+            if (selectedPayment !== "crypto") {
+                container.style.display = "none";
+                container.innerHTML = '';
+                return;
+            }
+            container.style.display = "flex";
+            container.innerHTML = CRYPTO_OPTIONS.map(c => `
+                <div class="crypto-chip ${c.id === selectedCrypto ? 'selected' : ''}" data-crypto="${c.id}">${c.label}</div>
+            `).join('');
+
+            container.querySelectorAll('.crypto-chip').forEach(chip => {
+                chip.addEventListener('click', function() {
+                    container.querySelectorAll('.crypto-chip').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedCrypto = this.dataset.crypto;
+                });
+            });
+        }
+
+        function buildPaymentLink(method, amount) {
+            switch (method) {
+                case "paypal":
+                    return `https://www.paypal.me/${PAYPAL_USERNAME}/${amount}`;
+                case "robux":
+                    return `https://www.roblox.com/game-pass/987654321/WestLondon`;
+                default:
+                    return `https://www.paypal.me/${PAYPAL_USERNAME}/${amount}`;
+            }
+        }
+
+        // ============ ORDER MODAL ============
+        function renderOrderSummary(product) {
+            const container = document.getElementById("orderSummary");
+            const iconHtml = isImageUrl(product.icon)
+                ? `<img src="${escapeHtml(product.icon)}" onerror="this.parentElement.textContent='📦'">`
+                : (product.icon || '📦');
+
+            container.innerHTML = `
+                <div class="order-summary-icon">${iconHtml}</div>
+                <div class="order-summary-info">
+                    <div class="order-summary-name">${escapeHtml(product.name)}</div>
+                    <div class="order-summary-cat">${escapeHtml(product.category)}</div>
+                </div>
+                <div class="order-summary-price">£${product.price.toFixed(2)}</div>
+            `;
+        }
+
+        function openModal(product) {
+            selectedProduct = product;
+            selectedEmoji = null;
+            selectedPayment = "paypal";
+            selectedCrypto = "btc";
+            selectedLevel = 1;
+
+            renderOrderSummary(product);
+            document.getElementById("modalRobloxUser").value = savedRobloxUser;
+            renderExtraFields(product);
+            renderPaymentGrid();
+
+            const showEmojiPicker = currentExtraFields.length === 0 && product.name !== "Custom Avatar";
+            document.getElementById("emojiFieldContainer").style.display = showEmojiPicker ? "block" : "none";
+            if (showEmojiPicker) renderEmojiPicker();
+
+            document.getElementById("purchaseModal").classList.add("active");
+            if (!savedRobloxUser) {
+                setTimeout(() => document.getElementById("modalRobloxUser").focus(), 300);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("purchaseModal").classList.remove("active");
+            document.getElementById("dynamicFieldsContainer").innerHTML = '';
+            currentExtraFields = [];
+            selectedProduct = null;
+            selectedEmoji = null;
+            selectedLevel = 1;
+        }
+
+        async function finalizePurchase() {
+            if (!selectedProduct) return;
+
+            const robloxUser = document.getElementById("modalRobloxUser").value.trim();
+            if (!robloxUser) {
+                showToast("❌ Please enter your Roblox username", 'error');
+                document.getElementById("modalRobloxUser").focus();
+                return;
+            }
+
+            if (robloxUser !== savedRobloxUser) {
+                updateRobloxUsername(robloxUser);
+            }
+
+            // Validate and collect category-specific fields
+            const extraData = {};
+            for (const f of currentExtraFields) {
+                if (f.type === "level") {
+                    extraData[f.id] = String(selectedLevel);
+                    continue;
+                }
+                const input = document.getElementById(`extra_${f.id}`);
+                const val = input ? input.value.trim() : "";
+                if (!val) {
+                    showToast(`❌ Please fill in: ${f.label.replace(/^\S+\s/, '')}`, 'error');
+                    if (input) input.focus();
+                    return;
+                }
+                extraData[f.id] = val;
+            }
+
+            // Validate emoji selection when the picker is shown
+            const emojiPickerVisible = document.getElementById("emojiFieldContainer").style.display !== "none";
+            if (emojiPickerVisible && !selectedEmoji) {
+                showToast("❌ Please choose an emoji", 'error');
+                return;
+            }
+            const emoji = selectedEmoji || null;
+
+            const paymentMeta = PAYMENT_METHODS.find(m => m.id === selectedPayment);
+            const amount = selectedProduct.price.toFixed(2);
+            const paymentLink = buildPaymentLink(selectedPayment, amount);
+            let paymentLabel = paymentMeta ? paymentMeta.label : selectedPayment.toUpperCase();
+            if (selectedPayment === "crypto") {
+                const cryptoMeta = CRYPTO_OPTIONS.find(c => c.id === selectedCrypto);
+                paymentLabel += ` (${cryptoMeta ? cryptoMeta.label : selectedCrypto.toUpperCase()})`;
+            }
+
+            const order = {
+                id: Date.now(),
+                robloxUser: robloxUser,
+                item: selectedProduct.name,
+                category: selectedProduct.category,
+                price: selectedProduct.price,
+                payment: selectedPayment,
+                paymentLabel: paymentLabel,
+                emoji: emoji,
+                timestamp: new Date().toISOString(),
+                paymentLink: paymentLink,
+                productIcon: selectedProduct.icon,
+                extraData: extraData,
+                extraFieldDefs: currentExtraFields,
+                discordUser: discordUser ? { id: discordUser.id, username: discordUser.username } : null
+            };
+
+            orders.unshift(order);
+            if (orders.length > 100) orders = orders.slice(0, 100);
+            localStorage.setItem("westlondon_orders", JSON.stringify(orders));
+
+            await sendPaymentWebhook(order);
+            renderPaymentHistory();
+            renderStats();
+            showToast(`✅ Order placed! Opening ${paymentLabel}...`, 'success');
+
+            setTimeout(() => {
+                window.open(paymentLink, "_blank");
+            }, 600);
+
+            closeModal();
+        }
+
+        // ============ PURCHASE HISTORY ============
+        function renderPaymentHistory() {
+            const container = document.getElementById("paymentHistoryList");
+            if (!container) return;
+
+            if (!orders.length) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-shopping-bag"></i>
+                        No purchases yet
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = orders.slice(0, 20).map(o => {
+                const date = new Date(o.timestamp);
+                const timeStr = date.toLocaleDateString('en-GB', {
+                    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                const iconDisplay = o.productIcon && isImageUrl(o.productIcon)
+                    ? `<img src="${escapeHtml(o.productIcon)}" style="width:20px; height:20px; border-radius:4px; vertical-align:middle; object-fit:contain;" onerror="this.alt='📦'">`
+                    : (o.productIcon || '📦');
+
+                const extraHtml = (o.extraData && o.extraFieldDefs)
+                    ? o.extraFieldDefs.map(f => {
+                        const value = o.extraData[f.id];
+                        return value ? `<span>${f.label}: ${escapeHtml(value)}</span>` : '';
+                    }).join('')
+                    : '';
+
+                return `
+                    <div class="history-item">
+                        <div class="history-item-header">
+                            <span class="history-item-name">${iconDisplay} ${escapeHtml(o.item)}</span>
+                            <span class="history-item-price">£${o.price.toFixed(2)}</span>
+                        </div>
+                        <div class="history-item-details">
+                            <span>🎮 ${escapeHtml(o.robloxUser)}</span>
+                            ${o.emoji ? `<span>${o.emoji}</span>` : ''}
+                            <span style="text-transform:uppercase;">${escapeHtml(o.paymentLabel || o.payment)}</span>
+                            ${o.category ? `<span style="color:#9ca3af;">${escapeHtml(o.category)}</span>` : ''}
+                            ${extraHtml}
+                        </div>
+                        <div class="history-item-time">${timeStr}</div>
+                        ${o.paymentLink ? `<a class="history-item-link" href="${o.paymentLink}" target="_blank">🔗 Payment Link</a>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============ UI UPDATE ============
+        function updateUI() {
+            const sidebar = document.getElementById("settingsSidebar");
+            const loginBtn = document.getElementById("discordLoginBtn");
+            const userInfoMini = document.getElementById("userInfoMini");
+            const avatarMini = document.getElementById("avatarMini");
+            const userNameMini = document.getElementById("userNameMini");
+
+            // Restore settings toggles
+            if (!notificationsEnabled) {
+                document.getElementById('notificationsToggle').classList.remove('active');
+            }
+            if (soundEnabled) {
+                document.getElementById('soundToggle').classList.add('active');
+            }
+
+            if (discordUser && discordUser.id) {
+                loginBtn.style.display = "none";
+                userInfoMini.classList.add("visible");
+
+                const avatarUrl = discordUser.avatar
+                    ? `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.png?size=128`
+                    : "https://cdn.discordapp.com/embed/avatars/0.png";
+
+                avatarMini.src = avatarUrl;
+                userNameMini.textContent = discordUser.global_name || discordUser.username;
+
+                document.getElementById("discordUsername").innerText = discordUser.global_name || discordUser.username;
+                document.getElementById("discordUserId").innerText = `@${discordUser.username}`;
+                document.getElementById("discordAvatar").src = avatarUrl;
+
+                if (sidebarVisible) {
+                    sidebar.classList.add("visible");
+                }
+            } else {
+                loginBtn.style.display = "flex";
+                userInfoMini.classList.remove("visible");
+                sidebar.classList.remove("visible");
+                sidebarVisible = false;
+            }
+
+            document.getElementById("robloxDisplayText").innerHTML = savedRobloxUser
+                ? `<i class="fas fa-user"></i> <strong>${escapeHtml(savedRobloxUser)}</strong>`
+                : '<span style="color:#9ca3af;">Not set</span>';
+
+            renderStats();
+            renderProducts();
+            renderPaymentHistory();
+        }
+
+        // ============ UTILS ============
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============ EVENT LISTENERS ============
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category buttons
+            document.querySelectorAll(".cat-btn").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    document.querySelectorAll(".cat-btn").forEach(b => {
+                        b.classList.remove("active");
+                        b.style.background = "#111111";
+                    });
+                    this.classList.add("active");
+                    this.style.background = "#E50914";
+                    activeCategory = this.dataset.cat;
+                    renderProducts();
+                });
+            });
+
+            const activeCatBtn = document.querySelector('.cat-btn.active');
+            if (activeCatBtn) activeCatBtn.style.background = "#E50914";
+
+            // Sidebar tabs
+            document.querySelectorAll(".sidebar-tab").forEach(tab => {
+                tab.addEventListener("click", function() {
+                    switchTab(this.dataset.tab);
+                });
+            });
+
+            // Search input
+            document.getElementById("searchInput").addEventListener("input", renderProducts);
+
+            // Sort select
+            document.getElementById("sortSelect").addEventListener("change", function() {
+                activeSort = this.value;
+                renderProducts();
+            });
+
+            // Modal buttons
+            document.getElementById("confirmPurchaseBtn").addEventListener("click", finalizePurchase);
+            document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+
+            document.getElementById("purchaseModal").addEventListener("click", function(e) {
+                if (e.target === this) closeModal();
+            });
+
+            document.addEventListener("keydown", function(e) {
+                if (e.key === "Escape" && document.getElementById("purchaseModal").classList.contains("active")) {
+                    closeModal();
+                }
+            });
+
+            // Roblox edit
+            document.getElementById("editRobloxSideBtn").addEventListener("click", function() {
+                document.getElementById("robloxEditContainer").style.display = "block";
+                document.getElementById("robloxEditInput").value = savedRobloxUser;
+                document.getElementById("robloxEditInput").focus();
+            });
+
+            document.getElementById("saveRobloxSideBtn").addEventListener("click", function() {
+                const val = document.getElementById("robloxEditInput").value.trim();
+                if (val) updateRobloxUsername(val);
+                document.getElementById("robloxEditContainer").style.display = "none";
+            });
+
+            document.getElementById("cancelRobloxSideBtn").addEventListener("click", function() {
+                document.getElementById("robloxEditContainer").style.display = "none";
+            });
+
+            document.getElementById("robloxEditInput").addEventListener("keydown", function(e) {
+                if (e.key === "Enter") {
+                    const val = this.value.trim();
+                    if (val) updateRobloxUsername(val);
+                    document.getElementById("robloxEditContainer").style.display = "none";
+                }
+            });
+
+            document.getElementById("modalRobloxUser").addEventListener("keydown", function(e) {
+                if (e.key === "Enter") finalizePurchase();
+            });
+
+            initializeApp();
+        });
+
+        async function initializeApp() {
+            console.log("🚀 West London Shop initializing...");
+            console.log("   Client ID:", CLIENT_ID);
+            console.log("   Current URL:", window.location.href);
+            console.log("   Redirect URI:", window.location.origin + window.location.pathname);
+            console.log("   Products loaded:", products.length);
+            console.log("   Orders loaded:", orders.length);
+            console.log("💡 IMPORTANT: Add this exact URL to Discord OAuth2 Redirects:");
+            console.log("   " + window.location.origin + window.location.pathname);
+
+            const hasHash = window.location.hash.length > 0;
+
+            if (hasHash) {
+                console.log("🔄 OAuth callback detected, processing...");
+                showLoading("Completing login...");
+                const success = await handleDiscordCallback();
+                if (!success) hideLoading();
+            } else {
+                if (discordUser && discordUser.id) {
+                    console.log("👤 Stored user found:", discordUser.username);
+                }
+                updateUI();
+            }
+
+            if (discordUser && discordUser.id) {
+                sidebarVisible = true;
+                document.getElementById("settingsSidebar").classList.add("visible");
+            }
+
+            console.log("✅ Initialization complete");
+        }
+    </script>
+</body>
+</html>
